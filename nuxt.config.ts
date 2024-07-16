@@ -112,4 +112,7 @@ export default defineNuxtConfig({
   mapbox: {
     accessToken: 'REDACTED'
   },
+  image: {
+    provider: 'netlify',
+  }
 });
