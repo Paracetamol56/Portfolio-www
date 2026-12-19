@@ -4,7 +4,7 @@ import { Swiper, SwiperSlide } from 'swiper/vue'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
-import Globe from 'globe.gl'
+import TravelGlobe from '~/components/home/TravelGlobe.vue'
 
 const travels_en = [
   {
@@ -254,9 +254,8 @@ const travels_fr = [
 
 const { locale } = useI18n()
 const modules = [Navigation, Pagination]
-const globe = Globe()
-const map: Ref<HTMLElement | null> = ref(null)
 const swiper: Ref<any | null> = ref(null)
+const activeIndex = ref(0)
 const travels = ref((locale.value === 'en' ? travels_en : travels_fr).reverse())
 
 defineProps({
@@ -266,86 +265,16 @@ defineProps({
   },
 })
 
-onMounted(() => {
-  displayGlobe()
-  window.addEventListener('resize', resizeGlobe)
-})
-
-function displayGlobe() {
-  globe
-    // Initialize the globe
-    .width(map.value?.clientWidth ?? 0)
-    .height(map.value?.clientHeight ?? 0)
-    .backgroundColor('#00000000')
-    .globeImageUrl(window.location.origin + '/img/earth-dark.jpg')
-    .bumpImageUrl(window.location.origin + '/img/earth-topology.png')
-    .atmosphereColor('#b4e2f9')
-    .atmosphereAltitude(0.1)
-    .lineHoverPrecision(2)
-    // Custom HTML elements
-    .labelsData(travels.value)
-    .labelLat((d: any) => d.location.end[0])
-    .labelLng((d: any) => d.location.end[1])
-    .labelText(() => '')
-    .labelColor(() => '#b4e2f9')
-    .labelSize(1)
-    .labelDotRadius(0.4)
-    // Arcs
-    .arcsData(travels.value)
-    .arcStartLat((d: any) => d.location.start[0])
-    .arcStartLng((d: any) => d.location.start[1])
-    .arcEndLat((d: any) => d.location.end[0])
-    .arcEndLng((d: any) => d.location.end[1])
-    .arcLabel((d: any) => d.title)
-    .arcColor(() => '#b4e2f9')
-    .arcAltitudeAutoScale(0.25)
-    .arcStroke(0.25)
-    // Actions
-    .onLabelClick((label: any) => {
-      slideToId(label.id)
-    })
-    .onArcClick((arc: any) => {
-      slideToId(arc.id)
-    })
-
-  if (map.value) {
-    globe(map.value)
-
-    globe.controls().enableZoom = false
-    // Relation between canevas size and camera distance : f(x) = -0.11x + 350
-    const distance = Math.max(
-      -0.11 * map.value.clientWidth + 375,
-      -0.11 * map.value.clientHeight + 375,
-    )
-    globe.camera().position.set(0, 0, distance)
-    globe.pointOfView({ lat: 20, lng: 0 }, 0)
-  }
-}
-
-function resizeGlobe() {
-  globe
-    .width(map.value?.clientWidth ?? 0)
-    .height(map.value?.clientHeight ?? 0)
-}
-
 function onSwiper(s: any) {
   swiper.value = s
 }
 
-function slideToId(id: number) {
-  const index: number = travels.value.length - id
+function slideTo(index: number) {
   swiper.value?.slideTo(index)
 }
 
 function slideChange(e: any) {
-  // Change the globe point of view
-  globe.pointOfView(
-    {
-      lat: Math.max(travels.value[e.activeIndex].location.end[0] - 25, -90),
-      lng: travels.value[e.activeIndex].location.end[1],
-    },
-    1000,
-  )
+  activeIndex.value = e.activeIndex
 }
 </script>
 
@@ -364,14 +293,12 @@ function slideChange(e: any) {
       </div>
     </div>
     <div class="map-container">
-      <div
-        ref="map"
+      <TravelGlobe
         class="map"
-      >
-        <!-- @touchstart="touchStart"
-        @mousedown="touchStart" -->
-        <!-- The globe goes here -->
-      </div>
+        :travels="travels"
+        :active="activeIndex"
+        @select="slideTo"
+      />
       <ClientOnly>
         <Swiper
           class="travel-slider"
@@ -431,10 +358,6 @@ section#travels {
       height: 100vh;
       max-height: 120vw;
       margin: 1rem 0;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
     }
 
     .travel-slider {
