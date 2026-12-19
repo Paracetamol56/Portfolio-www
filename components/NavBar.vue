@@ -9,21 +9,24 @@ const availableLocales = computed(() => {
 })
 
 const navActive = ref(false)
+const scrolled = ref(false)
 const linkList = ref<NodeListOf<HTMLAnchorElement>>()
 
 onMounted(() => {
   linkList.value = document.querySelectorAll('.nav-menu-list-element a')
   updateActive(window.location.href)
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY < window.innerHeight) {
-      document.getElementById('navbar')?.classList.add('translucent')
-    }
-    else {
-      document.getElementById('navbar')?.classList.remove('translucent')
-    }
-  })
+  updateScrolled()
+  window.addEventListener('scroll', updateScrolled, { passive: true })
 })
+
+onBeforeUnmount(() => {
+  window.removeEventListener('scroll', updateScrolled)
+})
+
+const updateScrolled = () => {
+  scrolled.value = window.scrollY > 20
+}
 
 const updateActive = (path: string) => {
   linkList.value?.forEach((link: HTMLAnchorElement) => {
@@ -38,7 +41,7 @@ const updateActive = (path: string) => {
 <template>
   <nav
     id="navbar"
-    class="translucent"
+    :class="{ glass: scrolled || navActive }"
   >
     <div class="nav-container container">
       <div class="nav-logo">
@@ -157,7 +160,6 @@ const updateActive = (path: string) => {
 
 <style scoped lang="scss">
 nav {
-  background-color: #000000;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -167,11 +169,36 @@ nav {
   z-index: 4;
   position: fixed;
   color: #ffffff;
-  transition: background-color 0.25s var(--easing);
-  &.translucent {
-    background-color: #00000080;
-    ul.nav-menu-list.nav-active {
-      background-color: #00000080 !important;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 0.3s var(--easing);
+  }
+
+  &::before {
+    bottom: -40px;
+    background-image: linear-gradient(#0c0816e0, #0c081600);
+  }
+
+  &::after {
+    background-color: #0c0816b0;
+    border-bottom: 1px solid #8251e940;
+    backdrop-filter: blur(14px) saturate(1.4);
+    opacity: 0;
+  }
+
+  &.glass {
+    &::before {
+      opacity: 0;
+    }
+
+    &::after {
+      opacity: 1;
     }
   }
 
@@ -272,8 +299,14 @@ nav {
             height: 100%;
             transition: all var(--easing) 0.5s;
 
-            &.router-link-active > span {
-              color: #8251e9;
+            &.router-link-active {
+              > span {
+                color: var(--link-color);
+              }
+
+              > div {
+                clip-path: inset(0);
+              }
             }
 
             span {
@@ -289,13 +322,14 @@ nav {
               height: 2px;
               width: 100%;
               position: absolute;
-              bottom: 0;
-              background-color: #8251e9;
+              bottom: 8px;
+              border-radius: 1px;
+              background-image: var(--accent-gradient);
+              background-attachment: fixed;
               margin: 0;
               padding: 0;
-              transform: scaleX(0%);
-              transform-origin: right;
-              transition: transform var(--easing) 0.25s;
+              clip-path: inset(0 100% 0 0);
+              transition: clip-path var(--easing) 0.25s;
             }
 
             &:hover {
@@ -304,8 +338,7 @@ nav {
               }
 
               > div {
-                transform: scaleX(100%);
-                transform-origin: left;
+                clip-path: inset(0);
               }
             }
           }
@@ -381,7 +414,9 @@ nav {
 
       ul.nav-menu-list {
         margin: 0;
-        background-color: #000000;
+        background-color: #0c0816e6;
+        border-left: 1px solid #8251e940;
+        backdrop-filter: blur(14px);
         position: absolute;
         right: -100%;
         top: 50px;
