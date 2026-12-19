@@ -156,7 +156,9 @@ section {
       }
       span.section-title-number {
         font-weight: 700;
-        color: var(--secondary-color);
+        color: var(--background-color);
+        -webkit-text-stroke: 3px var(--secondary-color);
+        paint-order: stroke fill;
       }
     }
     hr {
