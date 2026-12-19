@@ -127,10 +127,10 @@ import { Send } from 'lucide-vue-next'
 
 <style lang="scss" scoped>
 #contact {
-  background-image: url("~/assets/img/BluryBackground.svg");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  background-image:
+    radial-gradient(35% 45% at 35% 45%, #b4e2f91f, transparent),
+    radial-gradient(35% 45% at 65% 55%, #df7bf529, transparent),
+    radial-gradient(45% 50% at 50% 50%, #8251e938, transparent);
 
   .contact-form {
     display: flex;
