@@ -5,6 +5,8 @@ subtitle: "Site web pour l'ICAY"
 thumbnail: "/img/projects/14/thumbnail.jpg"
 images:
   - "/img/projects/14/0.jpg"
+  - "/img/projects/14/1.jpg"
+  - "/img/projects/14/2.jpg"
 dates:
   start: "16-10-2023"
   end: "30-12-2023"
