@@ -1,7 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
 
-  modules: ['@nuxt/content', '@nuxtjs/i18n', '@nuxt/image', '@nuxtjs/device', '@nuxt/eslint'], ssr: true,
+  modules: ['@nuxt/content', '@nuxtjs/i18n', '@nuxt/image', '@nuxtjs/device', '@nuxt/eslint', '@netlify/nuxt'], ssr: true,
 
   app: {
     pageTransition: { name: 'fade', mode: 'out-in' },
@@ -134,6 +134,13 @@ export default defineNuxtConfig({
 
   image: {
     provider: 'netlify',
+  },
+
+  netlify: {
+    blobs: { enabled: false },
+    database: { enabled: false },
+    edgeFunctions: { enabled: false },
+    functions: { enabled: false },
   },
 
   content: {

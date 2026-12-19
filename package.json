@@ -12,6 +12,7 @@
     "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
+    "@netlify/nuxt": "^1.0.1",
     "@nuxt/content": "^3.17.0",
     "@nuxt/eslint": "^1.17.0",
     "@nuxt/image": "^2.2.1",
@@ -31,9 +32,13 @@
     "better-sqlite3@12.11.1": true
   },
   "overrides": {
+    "@netlify/zip-it-and-ship-it": {
+      "minimatch": "^11.0.8"
+    },
     "estree-walker": "^2.0.2",
-    "sharp": "^0.35.3",
+    "glob": "^14.0.6",
     "readdir-glob": "^4.0.0",
+    "sharp": "^0.35.3",
     "tar": "^8.0.2",
     "zod": "^4.6.6"
   }
