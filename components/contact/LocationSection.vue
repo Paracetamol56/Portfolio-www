@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
-import { LMap, LTileLayer, LMarker } from '@vue-leaflet/vue-leaflet'
+import { MapPin } from 'lucide-vue-next'
+import { LIcon, LMap, LMarker, LTileLayer } from '@vue-leaflet/vue-leaflet'
 import 'leaflet/dist/leaflet.css'
 
 const center = ref({ lat: 45.78710146863226, lng: 3.0714223231138087 })
@@ -61,7 +62,29 @@ centerHumanReadable.value = {
           layer-type="base"
           name="OpenStreetMap"
         />
-        <LMarker :lat-lng="[center.lat, center.lng]" />
+        <LMarker :lat-lng="[center.lat, center.lng]">
+          <LIcon
+            class-name="map-pin"
+            :icon-size="[64, 64]"
+            :icon-anchor="[32, 59]"
+          >
+            <MapPin :size="64">
+              <defs>
+                <linearGradient
+                  id="map-pin-gradient"
+                  x2="1"
+                  y2="1"
+                >
+                  <stop stop-color="#8251e9" />
+                  <stop
+                    offset="1"
+                    stop-color="#df7bf5"
+                  />
+                </linearGradient>
+              </defs>
+            </MapPin>
+          </LIcon>
+        </LMarker>
       </LMap>
       <div class="location-infos">
         <p class="location-infos-text">
@@ -94,6 +117,18 @@ centerHumanReadable.value = {
 
 <style lang="scss" scoped>
 #location {
+  :deep(.map-pin) {
+    svg {
+      fill: url("#map-pin-gradient");
+      stroke: none;
+      filter: drop-shadow(0 2px 3px #0c081680);
+    }
+
+    circle {
+      fill: #ffffff;
+    }
+  }
+
   #map-container {
     position: relative;
     width: 100%;
