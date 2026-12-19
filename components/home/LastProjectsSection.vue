@@ -31,7 +31,8 @@ const { data } = await useAsyncData(
 <template>
   <section
     id="projects"
-    class="fade-in"
+    class="fade-in light-cards"
+    @pointermove="moveCardLight"
   >
     <div class="container">
       <div class="section-title">

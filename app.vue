@@ -257,6 +257,64 @@ section {
   transform: scale(1);
 }
 
+// Cards lit by the cursor
+@property --light {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
+.light-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  &::before {
+    z-index: 2;
+    border: 2px solid transparent;
+    background:
+      radial-gradient(
+        500px circle at var(--x, -999px) var(--y, -999px),
+        color-mix(in srgb, #df7bf5 var(--light), transparent),
+        color-mix(in srgb, #5f78ef var(--light), transparent) 50%,
+        transparent
+      ) border-box,
+      linear-gradient(#8251e940 0 0) border-box;
+    mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
+    transition: --light 0.4s var(--easing);
+  }
+
+  &::after {
+    background-image: radial-gradient(220px circle at var(--x, 50%) var(--y, 50%), #8251e966, transparent);
+    opacity: 0;
+    transition: opacity 0.4s var(--easing);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+  }
+}
+
+@media (hover: hover) {
+  .light-cards:hover .light-card::before {
+    --light: 100%;
+  }
+
+  .light-card:hover::after {
+    opacity: 1;
+  }
+}
+
 // Scrollbar
 -webkit-scrollbar {
   width: 10px;
