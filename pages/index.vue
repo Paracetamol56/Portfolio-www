@@ -15,6 +15,7 @@ onMounted(() => {
     <Header
       :title="$t('home.title')"
       :subtitle="$t('home.subtitle')"
+      full-height
     />
     <main>
       <AboutSection number="01" />
