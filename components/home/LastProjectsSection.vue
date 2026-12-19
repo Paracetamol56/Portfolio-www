@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import ProjectCard from '@/components/ProjectCard.vue'
-import BoxButton from '@/components/BoxButton.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
@@ -115,7 +114,7 @@ section#projects {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 1rem;
+    margin: 3rem 0 4.5rem;
   }
 }
 </style>
