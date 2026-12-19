@@ -1,12 +1,12 @@
 <script lang="ts" setup>
-import ProjectCard from '@/components/ProjectCard.vue'
+import ProjectTile from '~/components/project/ProjectTile.vue'
 
 const { locale } = useI18n()
 
 const { data } = await useAsyncData(
   `projects-${locale.value}`,
   () => queryCollection(locale.value)
-    .select('number', 'title', 'subtitle', 'thumbnail', 'dates', 'tags', 'status')
+    .select('number', 'title', 'subtitle', 'thumbnail', 'dates', 'tags', 'path')
     .order('number', 'DESC')
     .all(),
 )
@@ -14,36 +14,28 @@ const { data } = await useAsyncData(
 
 <template>
   <section id="projects">
-    <div class="container">
-      <div class="projet-list">
-        <ProjectCard
-          v-for="project in data"
-          :key="project.number"
-          :project="project"
-        />
-      </div>
+    <div
+      class="container project-list light-cards"
+      @pointermove="moveCardLight"
+    >
+      <ProjectTile
+        v-for="project in data"
+        :key="project.number"
+        :project="project"
+      />
     </div>
   </section>
 </template>
 
 <style scoped lang="scss">
-section#projects {
-  .projet-list {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    display: flex;
-    flex-flow: column nowrap;
-    justify-content: center;
-    align-items: center;
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.5rem 2rem;
 
-    >* {
-      margin-bottom: 1rem;
-    }
-
-    >*:last-child {
-      margin-bottom: 0;
-    }
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
   }
 }
 </style>
