@@ -12,19 +12,19 @@
     "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
-    "@nuxt/content": "^3.15.2",
+    "@nuxt/content": "^3.17.0",
     "@nuxt/eslint": "^1.17.0",
-    "@nuxt/image": "^1.11.0",
-    "@nuxt/vite-builder": "^4.5.2",
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/vite-builder": "^4.7.1",
     "@nuxtjs/device": "^3.2.4",
-    "@nuxtjs/i18n": "^9.5.6",
+    "@nuxtjs/i18n": "^10.8.0",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
     "eslint": "^9.39.5",
     "globe.gl": "^2.46.1",
     "leaflet": "^1.9.4",
     "lucide-vue-next": "^0.522.0",
     "mapbox-gl": "^3.28.1",
-    "nuxt": "^3.21.11",
+    "nuxt": "^4.7.1",
     "sass": "^1.102.0",
     "swiper": "^14.1.0"
   },
@@ -33,6 +33,9 @@
   },
   "overrides": {
     "estree-walker": "^2.0.2",
-    "sharp": "^0.35.3"
+    "sharp": "^0.35.3",
+    "readdir-glob": "^4.0.0",
+    "tar": "^8.0.2",
+    "zod": "^4.6.6"
   }
 }
