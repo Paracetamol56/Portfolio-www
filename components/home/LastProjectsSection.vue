@@ -97,10 +97,7 @@ const { data } = await useAsyncData(
 
 <style scoped lang="scss">
 section#projects {
-  background-image: url("@/assets/img/BluryBackground.svg");
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
+  background-image: radial-gradient(closest-side, #8251e92e, transparent);
 
   .project-slider {
     margin: 1rem 0;
