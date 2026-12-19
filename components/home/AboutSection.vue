@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import { GraduationCap, Sparkles } from 'lucide-vue-next'
+import { Sparkles } from 'lucide-vue-next'
+import LogoBlueprint from '~/components/home/LogoBlueprint.vue'
 import UnderlinedButton from '../UnderlinedButton.vue'
 
 defineProps({
@@ -8,40 +9,63 @@ defineProps({
     required: true,
   },
 })
+
+const localePath = useLocalePath()
+const intro = ref<HTMLElement>()
+const revealed = ref(false)
+let observer: IntersectionObserver | undefined
+
+onMounted(() => {
+  observer = new IntersectionObserver((entries) => {
+    if (!entries.some(entry => entry.isIntersecting)) return
+    revealed.value = true
+    observer?.disconnect()
+  }, { threshold: 0.4 })
+  observer.observe(intro.value!)
+})
+
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
-  <section
-    id="about"
-    class="fade-in"
-  >
+  <section id="about">
     <div class="container">
-      <div class="section-title">
+      <div class="section-title fade-in">
         <h2>
           <span class="section-title-number">{{ number }}.</span>
           {{ $t("home.about.title") }}
         </h2>
         <hr>
       </div>
-      <div class="about-introduction fade-in">
-        <p v-html="$t('home.about.main-paragraph')" />
-      </div>
-      <SocialList />
-      <div class="about-spotlight">
-        <div class="about-spotlight fade-in">
-          <h3 class="about-spotlight-title">
-            <GraduationCap />Occupation
+      <div
+        ref="intro"
+        class="intro"
+        :class="{ revealed }"
+      >
+        <div class="side">
+          <div class="logo">
+            <LogoBlueprint :drawn="revealed" />
+          </div>
+          <div class="about-link">
+            <UnderlinedButton :href="localePath('/about')">
+              {{ $t("home.about.more") }}
+            </UnderlinedButton>
+          </div>
+        </div>
+        <div class="text">
+          <h3 class="fillTextWithgradient">
+            {{ $t("home.about.hello") }}
           </h3>
-          <p class="about-spotlight-subtitle">
-            <strong>{{ $t("home.about.occupation.1.strong") }}</strong>
-            {{ $t("home.about.occupation.1.normal") }}
-          </p>
-          <p class="about-spotlight-subtitle">
-            <strong>{{ $t("home.about.occupation.2.strong") }}</strong>
-            {{ $t("home.about.occupation.2.normal") }}
+          <p
+            v-for="topic in ['do', 'like']"
+            :key="topic"
+          >
+            <span>// {{ $t(`home.about.${topic}.label`) }}</span>
+            {{ $t(`home.about.${topic}.text`) }}
           </p>
         </div>
       </div>
+      <SocialList />
       <div class="about-spotlight">
         <div class="about-spotlight fade-in">
           <h3 class="about-spotlight-title">
@@ -143,27 +167,111 @@ defineProps({
 </template>
 
 <style scoped lang="scss">
-section#about {
-  .about-introduction {
-    font-size: 1.25rem;
-    text-align: justify;
+.intro {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4rem;
+  margin: 4rem 0;
+
+  @media (max-width: 768px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.75rem;
+
+  @media (max-width: 768px) {
+    margin-top: 1rem;
+  }
+}
+
+.about-link {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.9s var(--easing) 2.9s;
+}
+
+.logo {
+  position: relative;
+  width: 7.5rem;
+  height: 6.5rem;
+
+  > div {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 17.5rem;
+    transform: translate(-50%, -47%);
+  }
+}
+
+.text {
+  h3,
+  p {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateX(-2rem);
+    transition: opacity 0.9s var(--easing), filter 0.9s var(--easing), transform 0.9s var(--easing);
+  }
+
+  h3 {
+    width: fit-content;
+    margin: 0 0 1.5rem;
+    font-size: 2.25rem;
+    transition-delay: 0.3s;
 
     @media (max-width: 768px) {
-      font-size: 1rem;
-      text-align: left;
+      font-size: 1.75rem;
     }
   }
 
-  .about-occupation {
-    font-size: 1rem;
-    text-align: left;
-    margin: 16px 0;
+  p {
+    margin: 0 0 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    transition-delay: 1.2s;
 
-    svg.about-occupation-vector {
-      height: 1rem;
+    &:last-child {
+      margin: 0;
+      transition-delay: 2.1s;
     }
   }
 
+  span {
+    display: block;
+    color: var(--comment-color);
+  }
+}
+
+.revealed {
+  .about-link {
+    opacity: 1;
+  }
+
+  .text > * {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-link,
+  .text > * {
+    transition: none !important;
+  }
+}
+
+section#about {
   .about-spotlight {
     margin-top: 32px;
 
