@@ -4,6 +4,7 @@ import { NuxtLink } from '#components'
 defineProps<{
   href?: string
   target?: string
+  noArrow?: boolean
 }>()
 </script>
 
@@ -15,6 +16,7 @@ defineProps<{
   >
     <slot />
     <svg
+      v-if="!noArrow"
       class="arrow"
       viewBox="0 0 16 16"
       aria-hidden="true"

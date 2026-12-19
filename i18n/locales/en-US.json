@@ -188,6 +188,8 @@
   "project.sections.galery": "Galery",
   "project.status": "Status",
   "project.dates": "Dates",
+  "project.no-ai": "Made by a meat brain",
+  "project.no-ai.tooltip": "This project was made before AI agents were a thing.",
   "project.technologies": "Technologies",
   "project.team": "Team",
   "project.nav.last": "Previous",

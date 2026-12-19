@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { updateFadeInElements } from '~/app.vue'
-import { Brush, ExternalLink, FileDown, Hash } from 'lucide-vue-next'
+import { Brain, Brush, ExternalLink, FileDown, Hash } from 'lucide-vue-next'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
@@ -173,6 +173,28 @@ onMounted(() => {
           <ContentRenderer :value="content" />
         </article>
         <aside>
+          <div
+            v-if="!content.ai"
+            class="no-ai"
+          >
+            <BoxButton
+              type="button"
+              no-arrow
+              aria-describedby="no-ai-tooltip"
+            >
+              <Brain
+                :size="18"
+                aria-hidden="true"
+              />
+              {{ $t("project.no-ai") }}
+            </BoxButton>
+            <p
+              id="no-ai-tooltip"
+              role="tooltip"
+            >
+              {{ $t("project.no-ai.tooltip") }}
+            </p>
+          </div>
           <section>
             <h2 class="fillTextWithgradient">
               {{ $t("project.status") }}
@@ -250,6 +272,48 @@ onMounted(() => {
 
   @media (max-width: 768px) {
     padding-top: 160px;
+  }
+}
+
+.no-ai {
+  position: relative;
+  z-index: 4;
+  color: var(--text-color);
+  width: fit-content;
+  margin-bottom: 2rem;
+
+  button {
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: help;
+  }
+
+  svg {
+    flex-shrink: 0;
+    color: var(--secondary-color);
+  }
+
+  p {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 15rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid #8251e980;
+    border-radius: var(--border-radius);
+    background-color: var(--background-color);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s var(--easing), visibility 0.2s;
+  }
+
+  &:hover p,
+  &:focus-within p {
+    visibility: visible;
+    opacity: 1;
   }
 }
 

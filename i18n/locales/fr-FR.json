@@ -190,6 +190,8 @@
   "project.sections.galery": "Galerie",
   "project.status": "Statut",
   "project.dates": "Dates",
+  "project.no-ai": "Fait par un cerveau de viande",
+  "project.no-ai.tooltip": "Ce projet date d'avant l'arrivée des agents IA.",
   "project.technologies": "Technologies",
   "project.team": "Équipe",
   "project.nav.last": "Précédent",

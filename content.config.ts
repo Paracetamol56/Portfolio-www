@@ -24,6 +24,7 @@ export default defineContentConfig({
           }),
         ),
         status: z.string(),
+        ai: z.boolean().optional(),
         team: z.array(
           z.object({
             name: z.string(),
@@ -61,6 +62,7 @@ export default defineContentConfig({
           }),
         ),
         status: z.string(),
+        ai: z.boolean().optional(),
         team: z.array(
           z.object({
             name: z.string(),
