@@ -286,7 +286,7 @@ function slideChange(e: any) {
     <div class="container">
       <div class="section-title">
         <h2>
-          <span class="section-title-number">02.</span>
+          <span class="section-title-number">{{ number }}.</span>
           {{ $t("home.travels.title") }}
         </h2>
         <hr>
