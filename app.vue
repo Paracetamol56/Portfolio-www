@@ -28,7 +28,7 @@ export function updateFadeInElements() {
         }
       })
     },
-    { threshold: 0.5 },
+    { threshold: 0.15 },
   )
 
   document.querySelectorAll('.fade-in').forEach((element) => {
