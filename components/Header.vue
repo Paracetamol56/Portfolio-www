@@ -113,7 +113,7 @@ header {
     div.titles h2 {
       font-size: 1.5rem;
 
-      @media (max-width: 768px) {
+      @media (max-width: 768px), (max-height: 500px) {
         font-size: 1.1rem;
       }
     }
@@ -142,6 +142,10 @@ header {
       margin: 0;
 
       @media (max-width: 768px) {
+        font-size: clamp(2rem, 10.5vw, 2.5rem);
+      }
+
+      @media (max-height: 500px) {
         font-size: 2.5rem;
       }
     }
@@ -151,7 +155,7 @@ header {
       margin-top: 10px;
       margin-bottom: 0;
 
-      @media (max-width: 768px) {
+      @media (max-width: 768px), (max-height: 500px) {
         font-size: 1.5rem;
       }
     }
@@ -169,6 +173,7 @@ header {
     left: 50%;
     transform: translate(-50%, 0);
     text-align: center;
+    white-space: nowrap;
     cursor: pointer;
     text-decoration: none;
     font-family: "Fira Code", monospace;
@@ -183,6 +188,16 @@ header {
     svg {
       width: 2.5rem;
       height: 2.5rem;
+    }
+
+    @media (max-height: 500px) {
+      bottom: 0;
+      font-size: 1.1rem;
+
+      svg {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
     }
 
     &:hover {
