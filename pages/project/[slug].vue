@@ -368,6 +368,19 @@ onMounted(() => {
     width: 20px;
     height: 20px;
   }
+
+  @media (max-width: 768px) {
+    gap: 0.75rem;
+
+    :deep(.button) {
+      padding: 0.4rem 1rem;
+      font-size: 0.95rem;
+    }
+
+    :deep(.arrow) {
+      display: none;
+    }
+  }
 }
 
 .details {

@@ -97,9 +97,11 @@ function years({ start, end }: { start: string, end: string }) {
   margin-top: 1rem;
 
   h2 {
+    min-width: 0;
     margin: 0;
     font-size: 1.25rem;
     font-weight: 500;
+    overflow-wrap: anywhere;
   }
 
   span,
