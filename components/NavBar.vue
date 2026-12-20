@@ -8,6 +8,7 @@ const availableLocales = computed(() => {
   return locales.value.filter(i => i.code !== locale.value)
 })
 
+const route = useRoute()
 const navActive = ref(false)
 const scrolled = ref(false)
 const linkList = ref<NodeListOf<HTMLAnchorElement>>()
@@ -18,11 +19,26 @@ onMounted(() => {
 
   updateScrolled()
   window.addEventListener('scroll', updateScrolled, { passive: true })
+  window.addEventListener('keydown', onKeydown)
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', updateScrolled)
+  window.removeEventListener('keydown', onKeydown)
 })
+
+watch(() => route.fullPath, () => {
+  navActive.value = false
+})
+
+const onClick = (event: MouseEvent) => {
+  const target = event.target as Element
+  if (target.closest('a') || !target.closest('.nav-menu')) navActive.value = false
+}
+
+const onKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') navActive.value = false
+}
 
 const updateScrolled = () => {
   scrolled.value = window.scrollY > 20
@@ -42,7 +58,12 @@ const updateActive = (path: string) => {
   <nav
     id="navbar"
     :class="{ glass: scrolled || navActive }"
+    @click="onClick"
   >
+    <div
+      class="nav-backdrop"
+      :class="{ shown: navActive }"
+    />
     <div class="nav-container container">
       <div class="nav-logo">
         <NuxtLink
@@ -129,30 +150,19 @@ const updateActive = (path: string) => {
           </li>
         </ul>
 
-        <input
-          id="nav-menu-toggle-id"
-          class="nav-menu-toggle"
-          type="checkbox"
+        <button
+          class="nav-toggle"
+          :class="{ open: navActive }"
+          type="button"
+          aria-label="Menu"
+          aria-controls="nav-menu-list"
+          :aria-expanded="navActive"
           @click="navActive = !navActive"
         >
-        <label for="nav-menu-toggle-id">
-          <svg
-            class="nav-menu-toggle-icon"
-            viewBox="0 0 60 30"
-          >
-            <g class="nav-menu-toggle-icon-group">
-              <g class="nav-menu-toggle-icon-open">
-                <path d="M 6 0 L 54 0" />
-                <path d="M 6 15 L 54 15" />
-                <path d="M 6 30 L 54 30" />
-              </g>
-              <g class="nav-menu-toggle-icon-close">
-                <path d="M 15 0 L 45 30" />
-                <path d="M 15 30 L 45 0" />
-              </g>
-            </g>
-          </svg>
-        </label>
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
     </div>
   </nav>
@@ -345,53 +355,75 @@ nav {
         }
       }
 
-      input.nav-menu-toggle {
+      .nav-toggle {
         display: none;
-        height: 1px;
-        width: 1px;
-        overflow: hidden;
-        clip: rect(1px, 1px, 1px, 1px);
-        opacity: 0;
-        white-space: nowrap;
+        position: relative;
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        margin-right: -8px;
+        padding: 0;
+        border: none;
+        background: none;
+        cursor: pointer;
 
-        + label {
-          display: none;
-          width: 30px;
-          height: 30px;
-          cursor: pointer;
+        span {
+          position: absolute;
+          top: calc(50% - 1.5px);
+          left: 8px;
+          width: 28px;
+          height: 3px;
+          border-radius: 2px;
+          background-color: #ffffff;
+          transition:
+            rotate 0.2s var(--easing),
+            scale 0.2s var(--easing) 0.15s,
+            translate 0.2s var(--easing) 0.15s,
+            background-color 0.3s var(--easing);
 
-          svg.nav-menu-toggle-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-            stroke-width: 6;
-            stroke: #ffffff;
+          &:first-child {
+            translate: 0 -9px;
+          }
 
-            .nav-menu-toggle-icon-group {
-              transform: translateX(0%);
-              transition: transform 0.25s var(--easing);
-
-              .nav-menu-toggle-icon-close {
-                transform: translateX(100%);
-              }
-            }
+          &:last-child {
+            translate: 0 9px;
           }
         }
 
-        &:checked {
-          + label {
-            .nav-menu-toggle-icon {
-              .nav-menu-toggle-icon-group {
-                transform: translateX(-100%);
-                transition: transform 0.25s var(--easing);
-              }
-            }
+        &.open span {
+          translate: 0 0;
+          background-color: var(--secondary-color);
+          transition:
+            translate 0.2s var(--easing),
+            scale 0.2s var(--easing),
+            rotate 0.4s cubic-bezier(0.34, 1.7, 0.64, 1) 0.15s,
+            background-color 0.3s var(--easing);
+
+          &:first-child {
+            rotate: 45deg;
+          }
+
+          &:nth-child(2) {
+            scale: 0 1;
+          }
+
+          &:last-child {
+            rotate: -45deg;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          span,
+          &.open span {
+            transition: none;
           }
         }
       }
     }
+  }
+
+  .nav-backdrop {
+    display: none;
   }
 
   li.nav-lang-button {
@@ -418,23 +450,26 @@ nav {
         border-left: 1px solid #8251e940;
         backdrop-filter: blur(14px);
         position: absolute;
-        right: -100%;
+        right: 0;
         top: 50px;
-        width: 40% !important;
-        min-width: 200px !important;
+        width: min(70vw, 320px) !important;
         height: calc(100vh - 50px) !important;
+        height: calc(100dvh - 50px) !important;
         flex-direction: column !important;
         justify-content: flex-start !important;
         align-items: center !important;
-        padding: 0;
-        transition: all 0.25s var(--easing);
+        padding: 1rem 0 0;
+        visibility: hidden;
+        transform: translateX(100%);
+        transition: transform 0.3s var(--easing), visibility 0.3s;
 
         &.nav-active {
-          right: 0;
+          visibility: visible;
+          transform: none;
         }
 
         li.nav-menu-list-element {
-          height: 50px !important;
+          height: 60px !important;
           width: 100%;
 
           a {
@@ -452,18 +487,40 @@ nav {
         }
       }
 
-      input.nav-menu-toggle {
-        + label {
-          display: block !important;
-        }
+      .nav-toggle {
+        display: block !important;
+      }
+    }
+
+    .nav-backdrop {
+      display: block;
+      position: fixed;
+      inset: 50px 0 0;
+      background-color: #0c081680;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      touch-action: none;
+      transition: opacity 0.3s var(--easing), visibility 0.3s;
+
+      &.shown {
+        opacity: 1;
+        visibility: visible;
       }
     }
 
     li.nav-lang-button {
       position: relative;
       right: 0;
+      height: auto;
       margin-top: auto;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
+
+      a {
+        display: block;
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+      }
     }
   }
 }
