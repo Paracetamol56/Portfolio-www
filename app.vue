@@ -231,6 +231,18 @@ section {
   background: var(--primary-color) !important;
 }
 
+@media (hover: none) {
+  .swiper-button-next,
+  .swiper-button-prev {
+    display: none !important;
+  }
+
+  .swiper-pagination-bullet:not(.swiper-pagination-bullet-active) {
+    background: var(--text-color);
+    opacity: 0.4;
+  }
+}
+
 // Router view transition
 .fade-enter-from,
 .fade-leave-to {

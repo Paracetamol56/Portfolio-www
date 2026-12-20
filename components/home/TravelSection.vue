@@ -359,6 +359,11 @@ section#travels {
       height: 100vh;
       max-height: 120vw;
       margin: 1rem 0;
+
+      @media (max-width: 991px) {
+        height: max(100svh, 600px);
+        max-height: calc(100vw + 200px);
+      }
     }
 
     .travel-slider {

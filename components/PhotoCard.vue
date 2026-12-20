@@ -37,7 +37,8 @@ defineProps<{
   background-color: var(--background-color);
 
   @media (max-width: 576px) {
-    min-height: 250px;
+    aspect-ratio: auto;
+    height: 280px;
   }
 
   > img {
@@ -129,10 +130,14 @@ h3 {
     &:hover,
     &:focus-within {
       > img {
-        opacity: var(--open-opacity, 0.5);
+        opacity: 1;
         transform: none;
       }
     }
+  }
+
+  .text {
+    background-image: linear-gradient(transparent 15%, #0c0816d9 60%, #0c0816);
   }
 }
 
