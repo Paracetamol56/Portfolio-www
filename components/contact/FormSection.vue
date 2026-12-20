@@ -159,6 +159,14 @@ import { Send } from 'lucide-vue-next'
           margin-right: 0;
         }
       }
+
+      @media (max-width: 576px) {
+        flex-direction: column;
+
+        .contact-form-input {
+          margin-right: 0;
+        }
+      }
     }
 
     .contact-form-input {

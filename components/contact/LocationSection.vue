@@ -6,6 +6,10 @@ import 'leaflet/dist/leaflet.css'
 
 const center = ref({ lat: 45.78710146863226, lng: 3.0714223231138087 })
 const zoom = ref(5)
+const mapOptions = {
+  scrollWheelZoom: false,
+  dragging: !(import.meta.client && window.matchMedia('(pointer: coarse)').matches),
+}
 
 const centerHumanReadable = ref({
   lat: { dir: '', deg: 0, min: 0, sec: 0 },
@@ -46,15 +50,13 @@ centerHumanReadable.value = {
         </p>
       </div>
     </div>
-    <div
-      id="map-container"
-      style="height: 40rem"
-    >
+    <div id="map-container">
       <LMap
+        class="map"
         :zoom="zoom"
         :center="[center.lat, center.lng]"
         :use-global-leaflet="false"
-        :options="{ scrollWheelZoom: false }"
+        :options="mapOptions"
       >
         <LTileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
@@ -132,6 +134,12 @@ centerHumanReadable.value = {
   #map-container {
     position: relative;
     width: 100%;
+    .map {
+      height: 40rem !important;
+      @media (max-width: 768px) {
+        height: 22rem !important;
+      }
+    }
     .location-infos {
       font-family: "Fira Code", monospace;
       z-index: 401;
@@ -151,6 +159,17 @@ centerHumanReadable.value = {
         }
         span.colored {
           color: var(--secondary-color);
+        }
+      }
+      @media (max-width: 768px) {
+        position: static;
+        transform: none;
+        padding: 0.5rem 20px 0;
+        p.location-infos-text {
+          margin: 0.75rem 0 0;
+          padding: 0;
+          font-size: 1.1rem;
+          background: none;
         }
       }
     }
