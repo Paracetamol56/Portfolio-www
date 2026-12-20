@@ -143,6 +143,10 @@ section {
   margin: 120px 0;
   overflow-x: hidden;
 
+  @media (max-width: 768px) {
+    margin: 72px 0;
+  }
+
   .section-title {
     margin: 20px 0;
     h2 {
@@ -192,6 +196,7 @@ section {
         h2 {
           span.section-title-number {
             position: relative;
+            margin-right: 1ch;
           }
         }
       }
@@ -210,7 +215,7 @@ section {
   @media only screen and (max-width: 768px) {
     width: 100%;
     margin: 0;
-    padding: 0 10px;
+    padding: 0 20px;
   }
 }
 

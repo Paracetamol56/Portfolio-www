@@ -112,6 +112,10 @@ section#projects {
     justify-content: center;
     align-items: center;
     margin: 3rem 0 4.5rem;
+
+    @media (max-width: 768px) {
+      margin: 2rem 0 3rem;
+    }
   }
 }
 </style>
