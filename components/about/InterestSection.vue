@@ -133,6 +133,10 @@ const interests = [
 <style lang="scss" scoped>
 section#interest {
   padding-bottom: 4rem;
+
+  @media (max-width: 768px) {
+    padding-bottom: 0;
+  }
 }
 
 .interest {
@@ -174,7 +178,7 @@ section#interest {
     }
 
     h3 {
-      font-size: 2rem;
+      font-size: 1.6rem;
     }
   }
 }
@@ -184,6 +188,10 @@ section#interest {
   max-width: 220px;
   margin: 0 auto;
   overflow: visible;
+
+  @media (max-width: 768px) {
+    max-width: 160px;
+  }
 }
 
 .glow {

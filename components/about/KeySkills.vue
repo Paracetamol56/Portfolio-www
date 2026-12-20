@@ -145,6 +145,22 @@ const icons = [Code, Cog, Brain, ListTodo, Bot, ServerCog]
   }
 }
 
+@media (hover: none) and (max-width: 600px) {
+  .card {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 1.25rem 1rem;
+    text-align: left;
+
+    > svg {
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card,
   .card * {

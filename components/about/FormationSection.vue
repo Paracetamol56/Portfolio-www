@@ -113,6 +113,23 @@ ul.formation-list {
       p.formation-description {
         color: var(--comment-color);
       }
+      @media (max-width: 768px) {
+        .formation-description {
+          margin-bottom: 1rem;
+          font-size: 0.9rem;
+          line-height: 1.4;
+          br {
+            display: none;
+          }
+          ul {
+            margin: 0;
+            padding: 0;
+          }
+          li {
+            margin-bottom: 0.4rem;
+          }
+        }
+      }
       a svg.formation-link-vector {
         height: 1rem;
       }

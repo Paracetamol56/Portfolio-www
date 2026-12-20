@@ -366,6 +366,10 @@ h3 {
   font-weight: bold;
   margin-bottom: 1rem;
   text-align: center;
+
+  @media (max-width: 768px) {
+    font-size: 1.6rem;
+  }
 }
 
 .skill-subsection {
@@ -378,7 +382,7 @@ ul.lang-list {
   padding: 0;
   margin: 1rem 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
   grid-gap: 1rem;
 
   li.lang-item {
@@ -419,8 +423,12 @@ ul.tech-list {
   padding: 0;
   margin: 1rem 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
   grid-gap: 2rem 1rem;
+
+  @media (max-width: 768px) {
+    grid-gap: 1.5rem;
+  }
 
   li.tech-item {
     display: grid;
@@ -436,6 +444,12 @@ ul.tech-list {
       width: 60px;
       height: 60px;
       margin: auto;
+
+      @media (max-width: 768px) {
+        width: 40px;
+        height: 40px;
+        margin: 0.25rem 0.5rem 0 0;
+      }
     }
 
     p.tech-item-name {
@@ -466,6 +480,19 @@ ul.tech-list {
       font-size: 1rem;
       color: var(--comment-color);
       margin: 0;
+
+      @media (max-width: 768px) {
+        font-size: 0.9rem;
+        line-height: 1.5;
+
+        > br {
+          display: none;
+        }
+
+        > span {
+          margin: 0 0.5ch;
+        }
+      }
     }
 
     &:hover {
